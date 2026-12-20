@@ -1,7 +1,19 @@
 (function () {
-  var d = document, W = window, S = W.SITE_CONTENT || {};
-  var PREVIEW = /[?&]preview=1/.test(location.search);
+  var d = document, W = window, BASE = W.SITE_CONTENT || {}, S = BASE, A = W.SITE_API || {};
   var lang = 'en', origEn = {};
+  /* Narrative published in Altair Aero Engineering (database) overrides the built-in text; only known keys are accepted. */
+  function strv(x, fb) { return (typeof x === 'string') ? x : fb; }
+  function mergeRemote(b, r) {
+    if (!r || typeof r !== 'object' || !r.text || typeof r.text !== 'object') return b;
+    var o = JSON.parse(JSON.stringify(b));
+    ['brand', 'contact'].forEach(function (p) { if (r[p] && typeof r[p] === 'object') Object.keys(o[p] || {}).forEach(function (k) { o[p][k] = strv(r[p][k], o[p][k]); }); });
+    if (Array.isArray(r.languages)) { var L = r.languages.filter(function (x) { return x === 'en' || x === 'id'; }); if (L.length) o.languages = L; }
+    if (r.defaultLang === 'en' || r.defaultLang === 'id') o.defaultLang = r.defaultLang;
+    Object.keys(o.text || {}).forEach(function (k) { var e = r.text[k]; if (e && typeof e === 'object') o.text[k] = { en: strv(e.en, o.text[k].en), id: strv(e.id, o.text[k].id) }; });
+    return o;
+  }
+  var CK = 'altarf.remote.v1';
+  try { var cj = localStorage.getItem(CK); if (cj) S = mergeRemote(BASE, JSON.parse(cj)); } catch (e) {}
   function langs() { return (S.languages && S.languages.length) ? S.languages : ['en']; }
   function pick() {
     var q = new URLSearchParams(location.search).get('lang'), v = null;
@@ -43,7 +55,7 @@
     d.querySelectorAll('[data-c="ui.legal"]').forEach(function (e) {
       e.textContent = tx('ui.legal', '\u00a9 {year} {name}. All rights reserved.').replace('{year}', new Date().getFullYear()).replace('{name}', legalName);
     });
-    d.querySelectorAll('[data-portal]').forEach(function (a) { if (C.portalUrl) { a.href = C.portalUrl; a.target = '_blank'; a.hidden = false; } else a.hidden = true; });
+    d.querySelectorAll('[data-portal]').forEach(function (a) { if (/^https:\/\/[^\s<>"]+$/i.test(C.portalUrl || '')) { a.href = C.portalUrl; a.target = '_blank'; a.hidden = false; } else a.hidden = true; });
     slot('email', function () { return /.+@.+\..+/.test(C.email || '') ? link(tx('ui.email', 'Email'), C.email, 'mailto:' + C.email) : null; });
     slot('phone', function () { var p = String(C.phone || '').replace(/[^+\d]/g, ''); return p ? link(tx('ui.phone', 'Phone'), C.phone, 'tel:' + p) : null; });
     slot('wa', function () { var w = digits(C.whatsapp); return w ? link(tx('ui.wa', 'WhatsApp'), tx('ui.chat', 'Chat now'), 'https://wa.me/' + w, true) : null; });
@@ -82,12 +94,18 @@
       else note.textContent = tx('ui.n_none', 'Contact details are not published yet. Please try again later.');
     });
   }
-  if (PREVIEW) {
-    W.addEventListener('message', function (e) {
-      var m = e.data; if (!m || m.type !== 'altarf-preview' || !m.content) return;
-      S = m.content; if (m.lang && langs().indexOf(m.lang) >= 0) lang = m.lang; else if (langs().indexOf(lang) < 0) lang = langs()[0];
-      render();
-    });
-    try { W.parent.postMessage({ type: 'altarf-ready' }, '*'); } catch (e) {}
+  if (A.url && A.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(A.url) && 'fetch' in W) {
+    var ctl = ('AbortController' in W) ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch(A.url + '/rest/v1/rpc/site_content_public', { method: 'POST', headers: { apikey: A.anonKey, Authorization: 'Bearer ' + A.anonKey, 'Content-Type': 'application/json' }, body: '{}', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        clearTimeout(to); if (!j) return;
+        var m = mergeRemote(BASE, j);
+        if (JSON.stringify(m) !== JSON.stringify(S)) {
+          S = m; try { localStorage.setItem(CK, JSON.stringify(j)); } catch (e) {}
+          if (langs().indexOf(lang) < 0) lang = langs()[0];
+          render();
+        } else { try { localStorage.setItem(CK, JSON.stringify(j)); } catch (e) {} }
+      }).catch(function () { clearTimeout(to); });
   }
 })();
