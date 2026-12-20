@@ -101,15 +101,21 @@
       grid.appendChild(row);
     });
   }
-  var loaded = false;
+  var loaded = false, DIAG = { fetch: 'not started', n: 0 };
+  function diag() {
+    if (!/[?&]diag=1/.test(location.search)) return;
+    var b = d.getElementById('diagbox') || d.body.appendChild(el('div', null, { id: 'diagbox' }));
+    b.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9999;max-width:340px;background:#fff;color:#111;border:2px solid #c9a02f;border-radius:10px;padding:10px 12px;font:12px/1.5 monospace;white-space:pre-wrap';
+    b.textContent = ['main.js 1.73.2 (offers code present)', 'content.js has nav.offers: ' + !!((S.text || {})['nav.offers']), 'languages: ' + langs().join(','), 'page has Offerings link: ' + !!d.querySelector('[data-offers-nav]'), 'link hidden: ' + (d.querySelector('[data-offers-nav]') || {}).hidden, 'anon key length: ' + String(A.anonKey || '').length, 'offers request: ' + DIAG.fetch, 'valid offers: ' + OFFERS.length].join('\n');
+  }
   function loadOffers() {
-    if (!(A.url && A.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(A.url) && 'fetch' in W)) { loaded = true; paintOffers(); return; }
+    if (!(A.url && A.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(A.url) && 'fetch' in W)) { DIAG.fetch = 'NOT SENT (url or anon key missing or invalid)'; loaded = true; paintOffers(); diag(); return; }
     var ctl = ('AbortController' in W) ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
     fetch(A.url + '/rest/v1/rpc/site_offers_public', { method: 'POST', headers: { apikey: A.anonKey, Authorization: 'Bearer ' + A.anonKey, 'Content-Type': 'application/json' }, body: '{}', signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (r) { DIAG.fetch = 'HTTP ' + r.status; return r.ok ? r.json() : []; })
       .then(function (j) { clearTimeout(to); OFFERS = Array.isArray(j) ? j.filter(validOffer).slice(0, 200) : []; })
-      .catch(function () { clearTimeout(to); OFFERS = []; })
-      .then(function () { loaded = true; paintOffers(); });
+      .catch(function (e) { clearTimeout(to); OFFERS = []; DIAG.fetch = 'FAILED: ' + (e && e.name); })
+      .then(function () { loaded = true; paintOffers(); diag(); });
   }
   lang = pick(); render(); loadOffers();
   d.querySelectorAll('[data-lang]').forEach(function (b) {
