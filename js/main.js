@@ -60,12 +60,58 @@
     slot('phone', function () { var p = String(C.phone || '').replace(/[^+\d]/g, ''); return p ? link(tx('ui.phone', 'Phone'), C.phone, 'tel:' + p) : null; });
     slot('wa', function () { var w = digits(C.whatsapp); return w ? link(tx('ui.wa', 'WhatsApp'), tx('ui.chat', 'Chat now'), 'https://wa.me/' + w, true) : null; });
     slot('addr', function () { if (!String(C.address || '').trim()) return null; var f = d.createDocumentFragment(); f.appendChild(d.createTextNode(tx('ui.addr', 'Address') + ': ' + C.address)); return f; });
+    paintOffers();
     var bar = d.querySelector('.lang'); if (bar) {
       bar.hidden = langs().length < 2;
       bar.querySelectorAll('[data-lang]').forEach(function (b) { var on = b.getAttribute('data-lang') === lang; b.setAttribute('aria-pressed', on); b.hidden = langs().indexOf(b.getAttribute('data-lang')) < 0; });
     }
   }
-  lang = pick(); render();
+  /* Offerings: approved items published in Altair Aero Engineering. The menu stays hidden unless at least one approved item is returned. */
+  var OFFERS = [], ofcat = 'all', CATS = ['aircraft', 'component', 'part'];
+  function pickL(o, f) { var v = o[f + '_' + lang]; return (v != null && String(v).trim() !== '') ? String(v) : String(o[f + '_en'] || ''); }
+  function validOffer(o) { return o && typeof o === 'object' && CATS.indexOf(o.category) >= 0 && typeof o.title_en === 'string' && o.title_en.trim() !== ''; }
+  function paintOffers() {
+    var has = OFFERS.length > 0;
+    d.querySelectorAll('[data-offers-nav]').forEach(function (a) { a.hidden = !has; });
+    var grid = d.getElementById('ogrid'); if (!grid) return;
+    var fl = d.getElementById('ofilter'), em = d.getElementById('oempty');
+    grid.textContent = ''; fl.textContent = '';
+    if (!has) { em.hidden = false; em.setAttribute('data-c', loaded ? 'offers.empty' : 'offers.loading'); em.textContent = tx(loaded ? 'offers.empty' : 'offers.loading', loaded ? 'There are no offerings at the moment. Please contact us for a specific request.' : 'Loading\u2026'); return; }
+    em.hidden = true;
+    var present = CATS.filter(function (c) { return OFFERS.some(function (o) { return o.category === c; }); });
+    if (present.indexOf(ofcat) < 0) ofcat = 'all';
+    if (present.length > 1) ['all'].concat(present).forEach(function (c) {
+      var b = el('button', tx(c === 'all' ? 'offers.all' : 'offers.cat.' + c, c), { type: 'button', 'aria-pressed': String(c === ofcat) });
+      b.addEventListener('click', function () { ofcat = c; paintOffers(); }); fl.appendChild(b);
+    });
+    present.forEach(function (c) {
+      if (ofcat !== 'all' && ofcat !== c) return;
+      var h = el('h2', tx('offers.cat.' + c, c), { 'class': 'ocat' }); grid.appendChild(h);
+      var row = el('div', null, { 'class': 'orow' });
+      OFFERS.filter(function (o) { return o.category === c; }).forEach(function (o) {
+        var card = el('article', null, { 'class': 'ocard' });
+        card.appendChild(el('span', tx('offers.type.' + o.offer_type, ''), { 'class': 'otype' }));
+        card.appendChild(el('h3', pickL(o, 'title')));
+        var ds = pickL(o, 'desc'); if (ds) card.appendChild(el('p', ds));
+        var sp = pickL(o, 'spec'); if (sp) card.appendChild(el('p', sp, { 'class': 'ospec' }));
+        card.appendChild(el('p', tx('offers.price', 'Price') + ': ' + (String(o.price_text || '').trim() || tx('offers.onrequest', 'On request')), { 'class': 'oprice' }));
+        card.appendChild(el('a', tx('offers.enquire', 'Enquire about this'), { 'class': 'btn small', href: 'contact.html?service=' + (c === 'aircraft' ? 'eng' : 'parts') + '&offer=' + encodeURIComponent(pickL(o, 'title').slice(0, 150)) }));
+        row.appendChild(card);
+      });
+      grid.appendChild(row);
+    });
+  }
+  var loaded = false;
+  function loadOffers() {
+    if (!(A.url && A.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(A.url) && 'fetch' in W)) { loaded = true; paintOffers(); return; }
+    var ctl = ('AbortController' in W) ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch(A.url + '/rest/v1/rpc/site_offers_public', { method: 'POST', headers: { apikey: A.anonKey, Authorization: 'Bearer ' + A.anonKey, 'Content-Type': 'application/json' }, body: '{}', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (j) { clearTimeout(to); OFFERS = Array.isArray(j) ? j.filter(validOffer).slice(0, 200) : []; })
+      .catch(function () { clearTimeout(to); OFFERS = []; })
+      .then(function () { loaded = true; paintOffers(); });
+  }
+  lang = pick(); render(); loadOffers();
   d.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); try { localStorage.setItem('altarf.lang', lang); } catch (e) {} render(); });
   });
@@ -84,6 +130,8 @@
   if (f) {
     var q = new URLSearchParams(location.search).get('service');
     if (q && f.service.querySelector('[value="' + q + '"]')) f.service.value = q;
+    var of = new URLSearchParams(location.search).get('offer');
+    if (of && !f.msg.value) f.msg.value = tx('ui.offer_re', 'Regarding the offering') + ': ' + of.slice(0, 150) + '\n\n';
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var C = S.contact || {}, note = d.getElementById('cnote'), sv = f.service.options[f.service.selectedIndex].text, w = digits(C.whatsapp), em = /.+@.+\..+/.test(C.email || '') ? C.email : '';
