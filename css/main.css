@@ -69,3 +69,11 @@ nav.open{display:flex}nav a.btn{margin:8px 0 0;text-align:center}
 .lang button{font:600 .78rem/1 var(--sans);border:0;background:transparent;color:var(--navy);padding:8px 11px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--navy);color:#fff}.lang[hidden],[hidden]{display:none!important}
 @media (max-width:900px){.bar .lang{order:2;margin-left:auto;margin-right:10px}.bar .burger{order:3}}
+
+.ofilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.ofilter button{font:600 .9rem var(--sans,inherit);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.ofilter button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ocat{font-size:1.7rem;color:var(--navy);margin:36px 0 16px}.orow{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ocard h3{font-size:1.35rem;color:var(--navy);margin:4px 0}.ocard p{margin:0;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}.ocard .ospec{font-size:.88rem}
+.ocard .oprice{color:var(--navy);font-weight:600;margin:8px 0 14px}.ocard .btn{align-self:flex-start;margin-top:auto}
+.otype{align-self:flex-start;font:600 .75rem/1 var(--sans,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 10px}
