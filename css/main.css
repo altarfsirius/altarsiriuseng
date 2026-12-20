@@ -65,3 +65,7 @@ nav.open{display:flex}nav a.btn{margin:8px 0 0;text-align:center}
 .hgrid,.srow,.two{grid-template-columns:1fr}.srow.flip img{order:0}.hart{order:-1}.hgrid{padding-block:40px 56px}
 .sgrid,.pillars,.vals{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr}.sec{padding-block:56px}.stack{gap:48px}}
 @media (max-width:480px){.steps{grid-template-columns:1fr}.brand b{font-size:1.15rem}}
+.lang{display:inline-flex;gap:2px;margin-left:10px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.lang button{font:600 .78rem/1 var(--sans);border:0;background:transparent;color:var(--navy);padding:8px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}.lang[hidden],[hidden]{display:none!important}
+@media (max-width:900px){.bar .lang{order:2;margin-left:auto;margin-right:10px}.bar .burger{order:3}}
