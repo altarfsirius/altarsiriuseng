@@ -70,7 +70,15 @@
   var OFFERS = [], ofcat = 'all', CATS = ['aircraft', 'component', 'part'];
   function pickL(o, f) { var v = o[f + '_' + lang]; return (v != null && String(v).trim() !== '') ? String(v) : String(o[f + '_en'] || ''); }
   function validOffer(o) { return o && typeof o === 'object' && CATS.indexOf(o.category) >= 0 && typeof o.title_en === 'string' && o.title_en.trim() !== ''; }
+  function ensureNav() {
+    if (d.querySelector('[data-offers-nav]')) return;
+    function mk(after) { var a = el('a', 'Offerings', { href: 'offers.html', 'data-c': 'nav.offers', 'data-offers-nav': '' }); a.hidden = true; if (/offers\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); after.parentNode.insertBefore(a, after.nextSibling); }
+    var s1 = d.querySelector('#nav a[href="services.html"]'); if (s1) mk(s1);
+    var s2 = d.querySelector('footer a[href="services.html"]'); if (s2) mk(s2);
+  }
   function paintOffers() {
+    ensureNav();
+    d.querySelectorAll('[data-offers-nav]').forEach(function (a) { a.textContent = tx('nav.offers', 'Offerings'); });
     var has = OFFERS.length > 0;
     d.querySelectorAll('[data-offers-nav]').forEach(function (a) { a.hidden = !has; });
     var grid = d.getElementById('ogrid'); if (!grid) return;
@@ -106,7 +114,7 @@
     if (!/[?&]diag=1/.test(location.search)) return;
     var b = d.getElementById('diagbox') || d.body.appendChild(el('div', null, { id: 'diagbox' }));
     b.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:9999;max-width:340px;background:#fff;color:#111;border:2px solid #c9a02f;border-radius:10px;padding:10px 12px;font:12px/1.5 monospace;white-space:pre-wrap';
-    b.textContent = ['main.js 1.73.2 (offers code present)', 'content.js has nav.offers: ' + !!((S.text || {})['nav.offers']), 'languages: ' + langs().join(','), 'page has Offerings link: ' + !!d.querySelector('[data-offers-nav]'), 'link hidden: ' + (d.querySelector('[data-offers-nav]') || {}).hidden, 'anon key length: ' + String(A.anonKey || '').length, 'offers request: ' + DIAG.fetch, 'valid offers: ' + OFFERS.length].join('\n');
+    b.textContent = ['main.js 1.73.3 (offers code present)', 'content.js has nav.offers: ' + !!((S.text || {})['nav.offers']), 'languages: ' + langs().join(','), 'page has Offerings link: ' + !!d.querySelector('[data-offers-nav]'), 'link hidden: ' + (d.querySelector('[data-offers-nav]') || {}).hidden, 'anon key length: ' + String(A.anonKey || '').length, 'offers request: ' + DIAG.fetch, 'valid offers: ' + OFFERS.length].join('\n');
   }
   function loadOffers() {
     if (!(A.url && A.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(A.url) && 'fetch' in W)) { DIAG.fetch = 'NOT SENT (url or anon key missing or invalid)'; loaded = true; paintOffers(); diag(); return; }
