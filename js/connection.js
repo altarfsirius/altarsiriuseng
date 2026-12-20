@@ -1,8 +1,6 @@
-/* Connection to the narrative published in Altair Aero Engineering. The website only READS it.
-   url     : the Supabase project address of ALTAIR (https://<project>.supabase.co)
-   anonKey : the PUBLIC "anon" key of that project (Supabase > Project Settings > API > anon public). Never put the secret / service_role key here.
-   Leave anonKey empty to show only the built-in text from content.js. */
+/* Public connection for the website. The publishable key is public by design.
+   NEVER put a secret key or service_role key in this file. */
 window.SITE_API = {
   url: "https://pwjqmlksvlrfklxgbzdi.supabase.co",
-  anonKey: ""
+  anonKey: "sb_publishable_l7K_JcILaRPqYLAcJMC2Jg_08za92sg"
 };
