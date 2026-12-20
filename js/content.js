@@ -566,6 +566,86 @@ window.SITE_CONTENT = {
     "ui.b_email": {
       "en": "Email",
       "id": "Email"
+    },
+    "nav.offers": {
+      "en": "Offerings",
+      "id": "Penawaran"
+    },
+    "meta.offers.title": {
+      "en": "Offerings - Altarf Sirius Engineering",
+      "id": "Penawaran - Altarf Sirius Engineering"
+    },
+    "meta.offers.desc": {
+      "en": "Aircraft, components and parts currently offered by Altarf Sirius Engineering.",
+      "id": "Pesawat, komponen, dan part yang saat ini ditawarkan oleh Altarf Sirius Engineering."
+    },
+    "offers.eyebrow": {
+      "en": "Offerings",
+      "id": "Penawaran"
+    },
+    "offers.title": {
+      "en": "Available aircraft, components and parts",
+      "id": "Pesawat, komponen, dan part yang tersedia"
+    },
+    "offers.lead": {
+      "en": "Items we can currently offer. Ask us for availability, documentation and terms.",
+      "id": "Barang yang saat ini dapat kami tawarkan. Tanyakan ketersediaan, dokumen, dan ketentuannya kepada kami."
+    },
+    "offers.all": {
+      "en": "All",
+      "id": "Semua"
+    },
+    "offers.cat.aircraft": {
+      "en": "Aircraft",
+      "id": "Pesawat"
+    },
+    "offers.cat.component": {
+      "en": "Components",
+      "id": "Komponen"
+    },
+    "offers.cat.part": {
+      "en": "Parts",
+      "id": "Part"
+    },
+    "offers.type.sale": {
+      "en": "For sale",
+      "id": "Dijual"
+    },
+    "offers.type.lease": {
+      "en": "For lease",
+      "id": "Disewakan"
+    },
+    "offers.type.exchange": {
+      "en": "Exchange",
+      "id": "Tukar"
+    },
+    "offers.type.other": {
+      "en": "Enquire",
+      "id": "Tanyakan"
+    },
+    "offers.price": {
+      "en": "Price",
+      "id": "Harga"
+    },
+    "offers.onrequest": {
+      "en": "On request",
+      "id": "Sesuai permintaan"
+    },
+    "offers.enquire": {
+      "en": "Enquire about this",
+      "id": "Tanyakan penawaran ini"
+    },
+    "offers.empty": {
+      "en": "There are no offerings at the moment. Please contact us for a specific request.",
+      "id": "Saat ini belum ada penawaran. Silakan hubungi kami untuk kebutuhan tertentu."
+    },
+    "offers.loading": {
+      "en": "Loading…",
+      "id": "Memuat…"
+    },
+    "ui.offer_re": {
+      "en": "Regarding the offering",
+      "id": "Mengenai penawaran"
     }
   }
 };
