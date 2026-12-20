@@ -1,28 +1,29 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact - Altarf Sirius Engineering</title><meta name="description" content="Contact Altarf Sirius Engineering about aircraft consultancy, spare parts, inspections and lease management."><meta name="theme-color" content="#0e2640">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/main.css"></head>
-<body data-page="contact"><a class="skip" href="#main">Skip to content</a>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Contact - Altarf Sirius Engineering</title><meta content="Contact Altarf Sirius Engineering about aircraft consultancy, spare parts, inspections and lease management." name="description"/><meta content="#0e2640" name="theme-color"/>
+<link href="assets/img/favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css" rel="stylesheet"/></head>
+<body data-page="contact"><a class="skip" data-c="ui.skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="index.html" aria-label="Altarf Sirius Engineering - Home"><img src="assets/img/logo.png" alt="" width="44" height="48"><span><b>Altarf Sirius</b><i>Engineering</i></span></a>
-<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Our Service</a><a href="about.html">About</a><a href="contact.html" aria-current=page>Contact</a><a class="btn small portal" data-portal href="#" rel="noopener">Client &amp; Team Portal</a></nav></div></header>
+<a aria-label="Altarf Sirius Engineering - Home" class="brand" href="index.html"><img alt="" height="48" src="assets/img/logo.png" width="44"/><span><b>Altarf Sirius</b><i>Engineering</i></span></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="burger"><span></span><span></span><span></span></button>
+<nav aria-label="Main" id="nav"><a data-c="nav.home" href="index.html">Home</a><a data-c="nav.services" href="services.html">Our Service</a><a data-c="nav.about" href="about.html">About</a><a aria-current="page" data-c="nav.contact" href="contact.html">Contact</a><a class="btn small portal" data-c="nav.portal" data-portal="" href="#" rel="noopener">Client &amp; Team Portal</a></nav><div aria-label="Language" class="lang" role="group"><button aria-pressed="true" data-lang="en" type="button">EN</button><button aria-pressed="false" data-lang="id" type="button">ID</button></div></div></header>
 <main id="main">
-<section class="phead"><div class="wrap"><p class="eyebrow">Contact</p><h1>Tell us about your aircraft, engine or lease.</h1><p class="lead">Describe what you need. We will reply with the next step.</p></div></section>
-<section class="sec"><div class="wrap two cform"><form id="cf" novalidate>
-<label>Your name<input name="name" autocomplete="name" required></label><label>Company<input name="company" autocomplete="organization"></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label><label>Service<select name="service"><option value="eng">Engineering Solution</option><option value="parts">Aircraft Spare Part Support</option><option value="transition">Aircraft Transition</option><option value="inspection">Aircraft / Engine Physical & Record Inspection</option><option value="lease">Aircraft / Engine Lease Management</option><option value="maintenance">Maintenance Program Development</option><option value="other">Other / not sure</option></select></label>
-<label>Message<textarea name="msg" rows="6" required></textarea></label><button class="btn" type="submit">Send message</button><p class="note" id="cnote" role="status"></p></form>
-<aside class="reveal"><h3>Direct contact</h3><p data-slot="email"></p><p data-slot="phone"></p><p data-slot="wa"></p>
-<p class="muted">Typical subjects: aircraft or engine inspection, records review, delivery or redelivery, spare part request, lease follow-up, maintenance programme.</p><hr>
-<h3>Already working with us?</h3><a class="btn ghost dark" data-portal href="#" rel="noopener">Open Client &amp; Team Portal</a></aside></div></section>
+<section class="phead"><div class="wrap"><p class="eyebrow" data-c="nav.contact">Contact</p><h1 data-c="contact.s1.h11">Tell us about your aircraft, engine or lease.</h1><p class="lead" data-c="contact.s1.p2">Describe what you need. We will reply with the next step.</p></div></section>
+<section class="sec"><div class="wrap two cform"><form id="cf" novalidate="">
+<label><span data-c="form.name">Your name</span><input autocomplete="name" name="name" required=""/></label><label><span data-c="form.company">Company</span><input autocomplete="organization" name="company"/></label>
+<label><span data-c="form.email">Email</span><input autocomplete="email" name="email" required="" type="email"/></label><label><span data-c="form.service">Service</span><select name="service"><option data-c="svc.eng.title" value="eng">Engineering Solution</option><option data-c="svc.parts.title" value="parts">Aircraft Spare Part Support</option><option data-c="svc.transition.title" value="transition">Aircraft Transition</option><option data-c="svc.inspection.title" value="inspection">Aircraft / Engine Physical &amp; Record Inspection</option><option data-c="svc.lease.title" value="lease">Aircraft / Engine Lease Management</option><option data-c="svc.maintenance.title" value="maintenance">Maintenance Program Development</option><option data-c="form.other" value="other">Other / not sure</option></select></label>
+<label><span data-c="form.message">Message</span><textarea name="msg" required="" rows="6"></textarea></label><button class="btn" data-c="form.send" type="submit">Send message</button><p class="note" id="cnote" role="status"></p></form>
+<aside class="reveal"><h3 data-c="contact.s2.h31">Direct contact</h3><p data-slot="email"></p><p data-slot="phone"></p><p data-slot="wa"></p><p data-slot="addr"></p>
+<p class="muted" data-c="contact.s2.p1">Typical subjects: aircraft or engine inspection, records review, delivery or redelivery, spare part request, lease follow-up, maintenance programme.</p><hr/>
+<h3 data-c="contact.s2.h32">Already working with us?</h3><a class="btn ghost dark" data-c="contact.s2.a1" data-portal="" href="#" rel="noopener">Open Client &amp; Team Portal</a></aside></div></section>
 </main>
 <footer><div class="wrap fgrid">
-<div><a class="brand light" href="index.html"><img src="assets/img/logo.png" alt="" width="44" height="48"><span><b>Altarf Sirius</b><i>Engineering</i></span></a><p>Aviation engineering consultancy: spare parts, transitions, inspections, lease and maintenance programmes.</p></div>
-<div><h4>Pages</h4><a href="index.html">Home</a><a href="services.html">Our Service</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-<div><h4>Contact</h4><span data-slot="email"></span><span data-slot="phone"></span><a data-portal href="#" rel="noopener">Client &amp; Team Portal</a></div></div>
-<div class="wrap legal">&copy; <span id="yr"></span> Altarf Sirius Engineering. All rights reserved.</div></footer>
-<script src="js/config.js"></script><script src="js/main.js"></script></body></html>
+<div><a class="brand light" href="index.html"><img alt="" height="48" src="assets/img/logo.png" width="44"/><span><b>Altarf Sirius</b><i>Engineering</i></span></a><p data-c="foot.about">Aviation engineering consultancy: spare parts, transitions, inspections, lease and maintenance programmes.</p></div>
+<div><h4 data-c="foot.pages">Pages</h4><a data-c="nav.home" href="index.html">Home</a><a data-c="nav.services" href="services.html">Our Service</a><a data-c="nav.about" href="about.html">About</a><a data-c="nav.contact" href="contact.html">Contact</a></div>
+<div><h4 data-c="nav.contact">Contact</h4><span data-slot="email"></span><span data-slot="phone"></span><span data-slot="addr"></span><a data-c="nav.portal" data-portal="" href="#" rel="noopener">Client &amp; Team Portal</a></div></div>
+<div class="wrap legal" data-c="ui.legal"></div></footer>
+<script src="js/content.js"></script><script src="js/main.js"></script></body></html>
